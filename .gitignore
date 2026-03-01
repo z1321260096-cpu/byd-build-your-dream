@@ -32,3 +32,4 @@ Thumbs.db
 
 # Reports
 backend/reports/
+reports/*.txt

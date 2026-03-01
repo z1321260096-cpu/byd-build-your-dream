@@ -50,7 +50,14 @@ def generate_project_tree():
     
     def traverse(path, prefix=""):
         items = sorted(os.listdir(path))
+        # 排除的目录列表
+        excluded_dirs = ['node_modules', '__pycache__', '.next', 'venv', '.git']
+        
         for i, item in enumerate(items):
+            # 跳过排除的目录
+            if item in excluded_dirs:
+                continue
+                
             item_path = path / item
             is_last = i == len(items) - 1
             

@@ -28,5 +28,14 @@ def init_database():
     INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)
     ''', ("current_model", "gpt-3.5-turbo"))
     
+    # 插入默认 NewAPI 配置
+    cursor.execute('''
+    INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)
+    ''', ("newapi_base_url", "http://localhost:3000/v1"))
+    
+    cursor.execute('''
+    INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)
+    ''', ("newapi_api_key", ""))
+    
     conn.commit()
     conn.close()

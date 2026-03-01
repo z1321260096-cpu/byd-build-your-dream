@@ -9,6 +9,15 @@ class ModelUpdate(BaseModel):
 class SettingsResponse(BaseModel):
     """设置响应"""
     current_model: str
+    newapi_base_url: str = "http://localhost:3000/v1"
+    newapi_api_key: str = ""
+
+
+class SettingsUpdate(BaseModel):
+    """设置更新请求"""
+    current_model: str
+    newapi_base_url: str = "http://localhost:3000/v1"
+    newapi_api_key: str = ""
 
 
 class ChatRequest(BaseModel):

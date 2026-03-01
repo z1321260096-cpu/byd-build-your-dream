@@ -25,9 +25,10 @@ export default function ChatPage() {
     setMessages([...messages, userMessage]);
     setInput('');
 
-    // 模拟 AI 响应
+
     try {
-      const response = await fetch('http://localhost:8000/api/v1/base/chat', {
+      const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
+      const response = await fetch(`${backendUrl}/api/v1/base/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
