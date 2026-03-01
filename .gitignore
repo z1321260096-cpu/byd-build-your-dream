@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+
+# SQLite
+*.db
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Build files
+dist/
+build/
+.next/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Reports
+backend/reports/
